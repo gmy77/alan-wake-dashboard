@@ -1,0 +1,5 @@
+backups/
+__pycache__/
+*.py[cod]
+*.zip
+tests-temp/

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alan Wake Control Panel</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 3h6l-1.5 7H18L8 21l2.5-8H6z" fill="currentColor"/></svg>
+    </div>
+    <div class="brand-text">
+      <span class="brand-title">Alan Wake <b>Control Panel</b></span>
+      <span class="brand-sub" id="brandSub">EGS · configurazione nascosta e non</span>
+    </div>
+    <span class="chip chip-soft" id="versionChip" title="Versione dashboard">v-</span>
+  </div>
+
+  <div class="top-chips">
+    <span class="chip" id="adminChip" title="Per scrivere nella cartella salvataggi OneDrive servono i permessi di amministratore">admin ?</span>
+    <span class="chip" id="runningChip" title="Stato del processo alanwake.exe">gioco ?</span>
+    <span class="chip chip-soft" id="configChip" title="Versione del file config">config ?</span>
+  </div>
+
+  <div class="top-actions">
+    <button class="btn ghost" id="btnReload" title="Rilegge i file dal disco">Ricarica</button>
+    <button class="btn ghost" id="btnSaves" title="Apre la cartella salvataggi">Salvataggi</button>
+    <button class="btn ghost" id="btnGame" title="Apre la cartella del gioco">Gioco</button>
+    <button class="btn primary" id="btnSave" title="Salva tutte le modifiche (crea un backup per ogni file)">
+      Salva <span class="save-count" id="dirtyCount" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<div class="errors-bar" id="errorsBar" hidden></div>
+
+<div class="layout">
+  <nav class="sidebar" id="nav">
+    <button class="nav-item active" data-view="overview">
+      <span class="nav-ico">◈</span><span>Panoramica</span>
+    </button>
+    <button class="nav-item" data-view="options">
+      <span class="nav-ico">◉</span><span>Opzioni di gioco</span>
+    </button>
+    <button class="nav-item" data-view="graphics">
+      <span class="nav-ico">▤</span><span>Grafica</span>
+    </button>
+    <button class="nav-item" data-view="flags">
+      <span class="nav-ico">⚑</span><span>Avvio avanzato</span>
+    </button>
+    <button class="nav-item" data-view="resolution">
+      <span class="nav-ico">▣</span><span>Risoluzione</span>
+    </button>
+    <button class="nav-item" data-view="keybinds">
+      <span class="nav-ico">⌨</span><span>Tasti</span>
+    </button>
+    <button class="nav-item" data-view="reference">
+      <span class="nav-ico">☠</span><span>Console &amp; cheat</span>
+    </button>
+    <button class="nav-item" data-view="internal">
+      <span class="nav-ico">⚙</span><span>Dati interni &amp; backup</span>
+    </button>
+    <div class="sidebar-foot">
+      <div id="portInfo">127.0.0.1</div>
+      <div class="hint">Le modifiche vengono salvate solo premendo <b>Salva</b>.</div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="loading" id="loading">Lettura configurazione…</div>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
